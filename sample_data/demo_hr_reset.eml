@@ -1,0 +1,23 @@
+From: "HR Service Desk" <hr-alerts@corp-example.com>
+Reply-To: "HR Portal" <hr-portal@corp-examp1e.com>
+Return-Path: <bounce@mailer.corp-examp1e.com>
+To: employee@example.org
+Subject: Action Required: Password reset verification
+Date: Tue, 14 Jan 2025 09:18:11 +0000
+Message-ID: <20250114091811.12345@mailer.corp-examp1e.com>
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=mailer.corp-examp1e.com; dkim=pass header.d=corp-example.com; dmarc=fail action=quarantine header.from=corp-example.com
+Received: from mailer.corp-examp1e.com (203.0.113.55) by mx.example.org with ESMTP id 12345 for <employee@example.org>; Tue, 14 Jan 2025 09:18:12 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+We detected an unusual sign-in attempt. For your security, please verify your account immediately.
+
+Verification portal:
+https://203.0.113.55/secure/login
+
+If you do not complete verification within 24 hours, access may be restricted.
+
+Regards,
+HR Service Desk

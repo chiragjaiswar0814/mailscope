@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report - Case {{ case.id }} - MailScope</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/report.css') }}">
+  </head>
+  <body>
+    <div class="container py-4">
+      <div class="d-print-none mb-3">
+        <a class="btn btn-outline-secondary" href="/cases/{{ case.id }}">Back to case</a>
+        <button class="btn btn-primary" onclick="window.print()">Print</button>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <div class="text-muted">MailScope analysis report</div>
+          <h1 class="h4 mb-1">Case #{{ case.id }}: {{ case.label }}</h1>
+          <div class="text-muted small">Created: {{ case.created_at }} | Updated: {{ case.updated_at }}</div>
+        </div>
+        <div>
+          <div class="text-end">Risk</div>
+          <div class="fs-4 fw-semibold">{{ case.risk_level|upper }} ({{ case.risk_score }})</div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6">Received chain</h2>
+          <div class="text-muted small">Rendered from parsed Received hops when present.</div>
+          {% set hops = case.analysis.received_hops if case.analysis else [] %}
+          {% if hops and hops|length > 0 %}
+            <div class="table-responsive mt-2">
+              <table class="table table-sm">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>From</th>
+                    <th>By</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for h in hops %}
+                    <tr>
+                      <td class="text-muted">{{ loop.index }}</td>
+                      <td class="text-break">{{ h.from if h.from else (h.raw if h.raw else '') }}</td>
+                      <td class="text-break">{{ h.by if h.by else '' }}</td>
+                      <td class="text-muted">{{ h.date if h.date else '' }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="text-muted mt-2">No Received chain available.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% set hs = case.analysis.header_summary if case.analysis else {} %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6">Header summary</h2>
+          <div class="row g-2">
+            <div class="col-md-6"><div class="kv"><div class="k">From</div><div class="v">{{ hs.from.address if hs.from else '' }}</div></div></div>
+            <div class="col-md-6"><div class="kv"><div class="k">Reply-To</div><div class="v">{{ hs.reply_to.address if hs.reply_to else '' }}</div></div></div>
+            <div class="col-md-6"><div class="kv"><div class="k">Return-Path</div><div class="v">{{ hs.return_path.address if hs.return_path else '' }}</div></div></div>
+            <div class="col-md-6"><div class="kv"><div class="k">Message-ID</div><div class="v">{{ hs.message_id }}</div></div></div>
+            <div class="col-12"><div class="kv"><div class="k">Subject</div><div class="v">{{ hs.subject }}</div></div></div>
+            <div class="col-12"><div class="kv"><div class="k">Date</div><div class="v">{{ hs.date }}</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      {% set a = case.analysis.authentication if case.analysis else {} %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6">Authentication</h2>
+          <div class="row g-2">
+            <div class="col-md-4"><div class="auth"><div class="t">SPF</div><div class="r">{{ a.spf.result if a.spf else 'unknown' }}</div><div class="e text-muted">{{ a.spf.explanation if a.spf else '' }}</div></div></div>
+            <div class="col-md-4"><div class="auth"><div class="t">DKIM</div><div class="r">{{ a.dkim.result if a.dkim else 'unknown' }}</div><div class="e text-muted">{{ a.dkim.explanation if a.dkim else '' }}</div></div></div>
+            <div class="col-md-4"><div class="auth"><div class="t">DMARC</div><div class="r">{{ a.dmarc.result if a.dmarc else 'unknown' }}</div><div class="e text-muted">{{ a.dmarc.explanation if a.dmarc else '' }}</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6">Findings</h2>
+          <div class="text-muted small">Risk indicators to support review (not proof).</div>
+          {% set findings = case.analysis.findings if case.analysis else [] %}
+          {% if findings|length == 0 %}
+            <div class="text-muted">No notable indicators detected.</div>
+          {% else %}
+            <ol class="mt-2">
+              {% for f in findings %}
+                <li class="mb-2">
+                  <div class="fw-semibold">{{ f.title }} <span class="text-muted">(+{{ f.points }})</span></div>
+                  <div class="text-muted">{{ f.detail }}</div>
+                </li>
+              {% endfor %}
+            </ol>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h2 class="h6">Links</h2>
+              {% set links = case.analysis.links if case.analysis else [] %}
+              {% if links|length == 0 %}
+                <div class="text-muted">No links extracted.</div>
+              {% else %}
+                <ul class="mb-0">
+                  {% for l in links %}
+                    <li class="mb-2">
+                      <div class="text-break">{{ l.url }}</div>
+                      {% if l.display and l.display_domain and l.domain and l.display_domain != l.domain %}
+                        <div class="text-muted small">Displayed: {{ l.display_domain }} → Target: {{ l.domain }}</div>
+                      {% endif %}
+                      {% if l.suspicious %}<div class="text-muted small">Flagged: {{ l.reasons|join(', ') }}</div>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h2 class="h6">Attachments</h2>
+              {% set atts = case.analysis.attachments if case.analysis else [] %}
+              {% if atts|length == 0 %}
+                <div class="text-muted">No attachments detected.</div>
+              {% else %}
+                <ul class="mb-0">
+                  {% for a in atts %}
+                    <li class="mb-2">
+                      <div class="d-flex justify-content-between">
+                        <div class="text-break">{{ a.filename }}</div>
+                        {% if a.risky %}<span class="text-muted">risky</span>{% endif %}
+                      </div>
+                      <div class="text-muted small">Extension: {{ a.extension }}</div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <h2 class="h6">Analyst notes</h2>
+          {% if case.analyst_notes %}
+            <div class="text-muted pre-wrap">{{ case.analyst_notes }}</div>
+          {% else %}
+            <div class="text-muted">No notes provided.</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="text-muted small text-end">
+        <span style="opacity: 0.6">Made by CJ</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}New Case - MailScope{% endblock %}
+{% block content %}
+  <div class="mb-3">
+    <h1 class="h3 mb-1">New analysis case</h1>
+    <div class="text-muted">Paste raw headers, upload an .eml, and optionally include body text to improve link/language analysis.</div>
+  </div>
+
+  <form class="card card-surface" method="post" action="/cases" enctype="multipart/form-data">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label">Case label</label>
+          <input name="label" class="form-control" placeholder="e.g., 'Suspicious password reset email'" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Email source type</label>
+          <select name="source_type" class="form-select" required>
+            <option value="headers">Paste headers</option>
+            <option value="eml">Upload .eml</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Upload .eml (optional unless source type is .eml)</label>
+          <input type="file" name="eml_file" class="form-control" accept=".eml,message/rfc822">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Raw email headers (optional)</label>
+          <textarea name="raw_headers" class="form-control" rows="9" placeholder="Paste raw headers here..."></textarea>
+          <div class="form-text text-muted">If you upload an .eml file, headers will be extracted from it. You can still paste headers for reference.</div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Email body text (optional)</label>
+          <textarea name="raw_body" class="form-control" rows="8" placeholder="Paste the email body text here to extract links and language indicators..."></textarea>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Analyst notes (optional)</label>
+          <textarea name="analyst_notes" class="form-control" rows="4" placeholder="Your notes..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer d-flex justify-content-end gap-2">
+      <a class="btn btn-outline-secondary" href="/cases">Cancel</a>
+      <button class="btn btn-primary" type="submit">Create & Analyze</button>
+    </div>
+  </form>
+{% endblock %}

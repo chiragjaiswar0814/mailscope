@@ -1,0 +1,9 @@
+From: "IT Notifications" <no-reply@corp-example.com>
+Reply-To: "IT Helpdesk" <helpdesk@corp-example.com>
+Return-Path: <no-reply@corp-example.com>
+To: user@example.org
+Subject: Scheduled maintenance notice
+Date: Mon, 10 Mar 2025 02:10:00 +0000
+Message-ID: <maint-20250310@corp-example.com>
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=corp-example.com; dkim=pass header.d=corp-example.com; dmarc=pass action=none header.from=corp-example.com
+Received: from mail.corp-example.com (192.0.2.10) by mx.example.org with ESMTP id 99999 for <user@example.org>; Mon, 10 Mar 2025 02:10:01 +0000

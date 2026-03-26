@@ -1,0 +1,21 @@
+From: "Accounts Payable" <ap@vendor-example.com>
+Reply-To: "Accounts Payable" <ap@vendor-example.com>
+Return-Path: <ap@vendor-example.com>
+To: finance@example.org
+Subject: RE: Invoice 88421 - follow up
+Date: Wed, 05 Feb 2025 13:42:59 +0000
+Message-ID: <88421.20250205@vendor-example.com>
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=vendor-example.com; dkim=pass header.d=vendor-example.com; dmarc=pass action=none header.from=vendor-example.com
+Received: from mail.vendor-example.com (198.51.100.24) by mx.example.org with ESMTP id 67890 for <finance@example.org>; Wed, 05 Feb 2025 13:43:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+Following up on the invoice attached to the prior email. Please confirm the payment status.
+
+Payment portal:
+https://bit.ly/3Example
+
+Thanks,
+Accounts Payable

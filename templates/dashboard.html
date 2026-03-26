@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - MailScope{% endblock %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-1">Dashboard</h1>
+      <div class="text-muted">Overview of recent analysis activity.</div>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="/cases/new">New Analysis Case</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card card-surface">
+        <div class="card-body">
+          <div class="text-muted">Total analyzed emails</div>
+          <div class="display-6">{{ total }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card card-surface">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="text-muted">Risk distribution</div>
+              <div class="small text-muted">Based on the saved case risk level.</div>
+            </div>
+            <div class="small text-muted">Low / Medium / High</div>
+          </div>
+          <div class="mt-3">
+            {% set low = risk_dist.low %}
+            {% set med = risk_dist.medium %}
+            {% set high = risk_dist.high %}
+            {% set total2 = (low + med + high) if (low + med + high) > 0 else 1 %}
+
+            <div class="mb-2">
+              <div class="d-flex justify-content-between"><div>Low</div><div class="text-muted">{{ low }}</div></div>
+              <div class="progress" role="progressbar" aria-label="Low" aria-valuenow="{{ low }}" aria-valuemin="0" aria-valuemax="{{ total2 }}">
+                <div class="progress-bar bg-success" data-progress-width="{{ (low / total2 * 100) | round(0) }}"></div>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <div class="d-flex justify-content-between"><div>Medium</div><div class="text-muted">{{ med }}</div></div>
+              <div class="progress" role="progressbar" aria-label="Medium" aria-valuenow="{{ med }}" aria-valuemin="0" aria-valuemax="{{ total2 }}">
+                <div class="progress-bar bg-warning" data-progress-width="{{ (med / total2 * 100) | round(0) }}"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="d-flex justify-content-between"><div>High</div><div class="text-muted">{{ high }}</div></div>
+              <div class="progress" role="progressbar" aria-label="High" aria-valuenow="{{ high }}" aria-valuemin="0" aria-valuemax="{{ total2 }}">
+                <div class="progress-bar bg-danger" data-progress-width="{{ (high / total2 * 100) | round(0) }}"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-surface">
+    <div class="card-body">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="h5 mb-0">Recent cases</h2>
+        <a class="btn btn-sm btn-outline-secondary" href="/cases">View all</a>
+      </div>
+
+      {% if cases|length == 0 %}
+        <div class="text-muted">No cases yet.</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Label</th>
+                <th>Risk</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in cases %}
+                <tr>
+                  <td class="text-muted">{{ c.id }}</td>
+                  <td><a class="link-underline link-underline-opacity-0" href="/cases/{{ c.id }}">{{ c.label }}</a></td>
+                  <td>
+                    <span class="badge badge-risk badge-{{ c.risk_level }}">{{ c.risk_level|upper }} ({{ c.risk_score }})</span>
+                  </td>
+                  <td class="text-muted small">{{ c.created_at }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row g-3 mt-0">
+    <div class="col-md-6">
+      <div class="card card-surface">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0">Most common suspicious domains</h2>
+          </div>
+          {% if common_domains|length == 0 %}
+            <div class="text-muted">No domain indicators recorded yet.</div>
+          {% else %}
+            <div class="table-responsive">
+              <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th class="text-end">Cases</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for d, c in common_domains %}
+                    <tr>
+                      <td class="text-break">{{ d }}</td>
+                      <td class="text-end text-muted">{{ c }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card card-surface">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="h5 mb-0">Recent high-risk cases</h2>
+            <a class="btn btn-sm btn-outline-danger" href="/cases?risk=high">View all</a>
+          </div>
+          {% if high_risk|length == 0 %}
+            <div class="text-muted">No high-risk cases yet.</div>
+          {% else %}
+            <div class="list-group list-group-flush">
+              {% for c in high_risk %}
+                <a class="list-group-item bg-transparent border-secondary d-flex justify-content-between align-items-center" href="/cases/{{ c.id }}">
+                  <div class="text-truncate">#{{ c.id }} — {{ c.label }}</div>
+                  <span class="badge badge-risk badge-high">HIGH ({{ c.risk_score }})</span>
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('[data-progress-width]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        var w = Number(el.getAttribute('data-progress-width') || '0');
+        if (!isFinite(w)) { w = 0; }
+        if (w < 0) { w = 0; }
+        if (w > 100) { w = 100; }
+        el.style.width = w + '%';
+      }
+    })();
+  </script>
+{% endblock %}

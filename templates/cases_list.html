@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Cases - MailScope{% endblock %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-1">Cases</h1>
+      <div class="text-muted">Saved analysis history.</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary" href="/cases">All</a>
+      <a class="btn btn-outline-success" href="/cases?risk=low">Low</a>
+      <a class="btn btn-outline-warning" href="/cases?risk=medium">Medium</a>
+      <a class="btn btn-outline-danger" href="/cases?risk=high">High</a>
+      <a class="btn btn-primary" href="/cases/new">New Case</a>
+    </div>
+  </div>
+
+  <div class="card card-surface">
+    <div class="card-body">
+      {% if cases|length == 0 %}
+        <div class="text-muted">No cases found.</div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-dark table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Label</th>
+                <th>Source</th>
+                <th>Risk</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in cases %}
+                <tr>
+                  <td class="text-muted">{{ c.id }}</td>
+                  <td><a class="link-underline link-underline-opacity-0" href="/cases/{{ c.id }}">{{ c.label }}</a></td>
+                  <td class="text-muted">{{ c.source_type }}</td>
+                  <td><span class="badge badge-risk badge-{{ c.risk_level }}">{{ c.risk_level|upper }} ({{ c.risk_score }})</span></td>
+                  <td class="text-muted small">{{ c.created_at }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

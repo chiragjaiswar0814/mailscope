@@ -1,0 +1,37 @@
+body {
+  background: #ffffff;
+}
+
+.kv .k {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.8rem;
+}
+
+.kv .v {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.auth .t {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.8rem;
+}
+
+.auth .r {
+  font-weight: 700;
+}
+
+.auth .e {
+  font-size: 0.9rem;
+}
+
+@media print {
+  .d-print-none {
+    display: none !important;
+  }
+}

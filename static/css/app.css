@@ -1,0 +1,66 @@
+body {
+  background: #0b0f14;
+}
+
+.card-surface {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kv .k {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+}
+
+.kv .v {
+  font-weight: 500;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.badge-risk {
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+}
+
+.badge-low {
+  background: rgba(25, 135, 84, 0.25);
+  border: 1px solid rgba(25, 135, 84, 0.4);
+  color: #5ee2a0;
+}
+
+.badge-medium {
+  background: rgba(255, 193, 7, 0.18);
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  color: #ffd86a;
+}
+
+.badge-high {
+  background: rgba(220, 53, 69, 0.18);
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  color: #ff7b88;
+}
+
+.auth-box {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.auth-title {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-result {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.auth-explain {
+  margin-top: 0.25rem;
+}
